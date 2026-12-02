@@ -3,7 +3,7 @@
 [![Lunar Paradox](https://img.shields.io/badge/Organization-Lunar_Paradox-0a0e1a?style=for-the-badge&logo=probot&logoColor=d7b886)](https://lunarparadox.com)
 
 [![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)]()
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-WebGPU%20Visualizer-00f0ff.svg)](https://nff747.github.io/meshlet-culling-wgsl/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-WebGPU%20Visualizer-00f0ff.svg)](https://n1khy.github.io/meshlet-culling-wgsl/)
 [![WebGPU](https://img.shields.io/badge/WebGPU-WGSL-blue.svg)]()
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
@@ -58,10 +58,10 @@ console.log(`Rendered ${results.totalVisibleTriangles} triangles (${results.frus
 
 ## 📄 License
 
-Apache 2.0 © [nff747](https://github.com/nff747)
+Apache 2.0 © [n1khy](https://github.com/n1khy)
 
 ## 🧬 Cluster Culling Architecture
 
 ---
 
-*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by nff747.*
+*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by n1khy.*
