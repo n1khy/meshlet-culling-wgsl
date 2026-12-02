@@ -29,10 +29,10 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nff747/meshlet-culling-wgsl.git"
+    "url": "git+https://github.com/n1khy/meshlet-culling-wgsl.git"
   },
   "bugs": {
-    "url": "https://github.com/nff747/meshlet-culling-wgsl/issues"
+    "url": "https://github.com/n1khy/meshlet-culling-wgsl/issues"
   },
   "homepage": "https://lunarparadox.com",
   "devDependencies": {
