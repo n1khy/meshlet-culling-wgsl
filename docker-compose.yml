@@ -1,0 +1,6 @@
+services:
+  meshlet-culling-wgsl:
+    build: .
+    container_name: meshlet-culling-wgsl-dev
+    volumes:
+      - .:/app
