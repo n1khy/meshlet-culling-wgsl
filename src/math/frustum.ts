@@ -1,4 +1,4 @@
-import { BoundingSphere } from '../core/types';
+import { BoundingSphere } from '../core/types.js';
 
 /**
  * 6-Plane Camera Frustum extraction from View-Projection matrix.
