@@ -1,4 +1,4 @@
-import { Vec3, BoundingSphere, NormalCone } from './types';
+import { Vec3, BoundingSphere, NormalCone, AABB } from './types.js';
 
 /**
  * Ritter's bounding sphere generator for fast, tight cluster enclosing spheres.
@@ -93,8 +93,6 @@ function distSq(a: Vec3, b: Vec3): number {
   const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
   return dx * dx + dy * dy + dz * dz;
 }
-
-import { AABB } from './types';
 
 /**
  * Computes tight Axis-Aligned Bounding Box (AABB) enclosing vertices.

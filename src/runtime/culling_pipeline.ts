@@ -1,9 +1,6 @@
-import { Meshlet } from '../core/types';
-import { ShaderBuilder } from '../shaders/shader_builder';
+import { ShaderBuilder } from '../shaders/shader_builder.js';
 
 export class CullingPipeline {
-  private cachedBindGroupLayout: GPUBindGroupLayout | null = null;
-
   private computePipeline: GPUComputePipeline | null = null;
 
   constructor(public readonly device: GPUDevice) {

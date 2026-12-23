@@ -1,4 +1,4 @@
-import { Meshlet } from '../core/types';
+import { Meshlet, DrawIndexedIndirectArgs } from '../core/types.js';
 
 /**
  * Packs meshlet descriptors into GPU storage buffers.
@@ -40,8 +40,6 @@ export function createStagingReadbackBuffer(device: GPUDevice, size: number): GP
     usage: GPUBufferUsage.MAP_READ | GPUBufferUsage.COPY_DST,
   });
 }
-
-import { DrawIndexedIndirectArgs } from '../core/types';
 
 /** WebGPU DrawIndexedIndirect structure stride in bytes: 5 * 4 bytes = 20 bytes */
 export const DRAW_INDEXED_INDIRECT_STRIDE_BYTES = 20;

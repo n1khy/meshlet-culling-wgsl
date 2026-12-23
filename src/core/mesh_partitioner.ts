@@ -1,5 +1,5 @@
-import { Vec3, Meshlet } from './types';
-import { computeBoundingSphere, computeNormalCone } from './bounding_math';
+import { Vec3, Meshlet } from './types.js';
+import { computeBoundingSphere, computeNormalCone } from './bounding_math.js';
 
 export interface PartitionConfig {
   maxVertices: number;   // default 64

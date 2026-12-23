@@ -1,4 +1,4 @@
-import { Vec3, NormalCone } from '../core/types';
+import { Vec3, NormalCone } from '../core/types.js';
 
 /**
  * Normal cone backface cluster culling test.

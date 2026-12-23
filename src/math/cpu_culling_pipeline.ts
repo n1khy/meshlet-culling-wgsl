@@ -1,7 +1,6 @@
-import { Meshlet, DrawIndexedIndirectArgs } from '../core/types';
-import { Frustum } from './frustum';
-import { isClusterFacingCamera } from './cone_cull';
-import { Vec3 } from '../core/types';
+import { Meshlet, DrawIndexedIndirectArgs, Vec3 } from '../core/types.js';
+import { Frustum } from './frustum.js';
+import { isClusterFacingCamera } from './cone_cull.js';
 
 export interface CullingResults {
   visibleMeshletIds: number[];

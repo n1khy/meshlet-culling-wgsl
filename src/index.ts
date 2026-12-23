@@ -3,15 +3,15 @@
  * (c) 2026 n1khy — Apache License 2.0
  */
 
-export * from './core/types';
-export * from './core/bounding_math';
-export * from './core/mesh_partitioner';
-export * from './math/frustum';
-export * from './math/cone_cull';
-export * from './math/cpu_culling_pipeline';
-export * from './shaders/shader_builder';
-export * from './runtime/gpu_context';
-export * from './runtime/meshlet_buffers';
-export * from './runtime/culling_pipeline';
-export * from './analysis/culling_efficiency';
-export * from './analysis/bandwidth_model';
+export * from './core/types.js';
+export * from './core/bounding_math.js';
+export * from './core/mesh_partitioner.js';
+export * from './math/frustum.js';
+export * from './math/cone_cull.js';
+export * from './math/cpu_culling_pipeline.js';
+export * from './shaders/shader_builder.js';
+export * from './runtime/gpu_context.js';
+export * from './runtime/meshlet_buffers.js';
+export * from './runtime/culling_pipeline.js';
+export * from './analysis/culling_efficiency.js';
+export * from './analysis/bandwidth_model.js';

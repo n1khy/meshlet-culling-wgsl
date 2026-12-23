@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "description": "\u26a1 GPU-Driven Meshlet Cluster Culling, Normal Cone Filtering & Indirect Multi-Draw Engine in WebGPU / WGSL",
   "main": "dist/index.js",
-  "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "type": "module",
   "scripts": {

@@ -1,67 +1,62 @@
-# ⚡ meshlet-culling-wgsl
+# meshlet-culling-wgsl
 
-[![Lunar Paradox](https://img.shields.io/badge/Organization-Lunar_Paradox-0a0e1a?style=for-the-badge&logo=probot&logoColor=d7b886)](https://lunarparadox.com)
+GPU-driven meshlet partitioning, 6-plane frustum culling, normal-cone backface filtering, and indirect draw command packing in TypeScript and WGSL.
 
-[![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)]()
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-WebGPU%20Visualizer-00f0ff.svg)](https://n1khy.github.io/meshlet-culling-wgsl/)
-[![WebGPU](https://img.shields.io/badge/WebGPU-WGSL-blue.svg)]()
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-A high-performance, GPU-driven **Meshlet Clustering, Frustum Culling, Normal Cone Filtering, and Indirect Multi-Draw** engine implemented in WebGPU and WGSL.
+## What It Does
 
-Inspired by modern next-generation geometry architectures (*Unreal Engine 5 Nanite, Frostbite*), `meshlet-culling-wgsl` partitions complex 3D meshes into micro-clusters (max 64 vertices, 128 triangles) and executes parallel bounding-sphere and normal-cone culling directly inside GPU compute shaders.
+- Partitions indexed triangle meshes into bounded meshlets (default: max 64 vertices, 128 triangles) with Ritter bounding spheres and normal cones.
+- Extracts 6 camera frustum planes from a view-projection matrix and tests spheres against them.
+- Culls backfacing clusters using normal cones (perspective and orthographic).
+- Generates WGSL compute culling and cluster-colorized render shaders.
+- Packs meshlet descriptors (48 bytes each) and `DrawIndexedIndirectArgs` buffers (20 bytes each) for WebGPU.
+- Includes a CPU reference culling pipeline and bandwidth/efficiency calculation helpers.
 
----
+## Install & Build
 
-## 🎯 Architectural Highlights
+```bash
+npm install
+npm run build
+npm test
+```
 
-- **Micro-Cluster Partitioning**: Greedy graph partitioning ensuring all clusters fit within high-speed GPU workgroup shared memory (`var<workgroup>`).
-- **Parallel 6-Plane Frustum Culling**: Evaluates tight bounding spheres against camera frustum planes in a single compute pass.
-- **Normal Cone Backface Filtering**: Rejects entire clusters facing away from the camera ($(\vec{p} - \vec{c}) \cdot \vec{n} > \sin(\theta)$) before vertex submission.
-- **Indirect GPU Dispatch (`drawIndexedIndirect`)**: Emits visible triangle counts directly to an indirect command buffer via `atomicAdd`, achieving **zero CPU-GPU roundtrips**.
-- **Bit-Exact CPU Reference Validator**: Complete parity engine verifying mathematical correctness against ground truth.
+Requires Node.js >= 20.
 
----
-
-## 📊 Performance & Bandwidth Reduction Benchmarks
-
-| Metric | Traditional CPU Draw Calls | GPU-Driven Meshlet Culling | Improvement |
-| :--- | :---: | :---: | :---: |
-| **CPU Draw Calls (100k Tris)** | 1,568 individual calls | **1 indirect multi-draw** | **1,568x Reduction** |
-| **Vertex Shading Overhead** | 301,056 vertices | 75,264 vertices | **75.0% Savings** |
-| **GPU Memory Bandwidth** | 9.63 MB / frame | 2.41 MB / frame | **4.0x Bandwidth Gain** |
-| **CPU Main-Thread Stall** | 12.4 ms | **< 0.1 ms** | **Zero CPU Bottleneck** |
-
----
-
-## 🚀 Quick Start
+## Quick Start
 
 ```typescript
 import { MeshPartitioner, Frustum, CpuCullingPipeline } from 'meshlet-culling-wgsl';
 
-// 1. Partition mesh into micro-clusters
-const { meshlets } = MeshPartitioner.partition(positions, indices, {
-  maxVertices: 64,
-  maxTriangles: 128,
-});
+// 1. Partition mesh into meshlets
+const { meshlets, meshletVertexIndices, meshletTriangleIndices } = MeshPartitioner.partition(
+  positions, // Float32Array [N * 3]
+  indices,   // Uint32Array [M * 3]
+  { maxVertices: 64, maxTriangles: 128 }
+);
 
-// 2. Extract camera frustum
+// 2. Extract 6 frustum planes from a column-major view-projection matrix
 const frustum = new Frustum();
-frustum.updateFromViewProjection(cameraViewProjMatrix);
+frustum.updateFromViewProjection(viewProjMatrix);
 
-// 3. Execute culling pipeline
+// 3. Run CPU reference culling pipeline
 const results = CpuCullingPipeline.execute(meshlets, frustum, cameraPosition);
-console.log(`Rendered ${results.totalVisibleTriangles} triangles (${results.frustumCulledCount} culled).`);
+console.log(results.visibleMeshletIds.length, results.totalVisibleTriangles, results.indirectArgs);
 ```
 
----
+## Exported API
 
-## 📄 License
+- **Core (`src/core/`)**: `MeshPartitioner`, `computeBoundingSphere`, `computeNormalCone`, `computeAABB`, `testSphereAABBIntersection`, plus types (`Vec3`, `BoundingSphere`, `AABB`, `NormalCone`, `Meshlet`, `DrawIndexedIndirectArgs`, `FrustumPlanes`, `PartitionConfig`).
+- **Math (`src/math/`)**: `Frustum`, `isClusterFacingCamera`, `isClusterFacingOrthoView`, `computeConeSolidAngle`, `CpuCullingPipeline` (`CullingResults`).
+- **Shaders (`src/shaders/`)**: `ShaderBuilder.getCullingShader()`, `ShaderBuilder.getRenderShader()`.
+- **WebGPU Runtime (`src/runtime/`)**: `GpuContext`, `CullingPipeline`, `MeshletBuffers`, `DRAW_INDEXED_INDIRECT_STRIDE_BYTES`, `createStagingReadbackBuffer`, `validateDrawIndexedIndirectArgs`, `clampIndirectInstanceCount`, `packDrawIndexedIndirectArgs`, `unpackDrawIndexedIndirectArgs`.
+- **Analysis (`src/analysis/`)**: `CullingEfficiency`, `BandwidthModel`, `estimateLodTransitionTriangles`, `estimateBandwidthSavings`, `estimateGpuComputeSpeedup`, `estimatePcieTransferTimeMs`.
 
-Apache 2.0 © [n1khy](https://github.com/n1khy)
+## Notes
 
-## 🧬 Cluster Culling Architecture
+- The WGSL compute culling shader uses `atomic<u32>` for both `draw_args.index_count` and `draw_args.visible_count` so `visible_meshlet_indices` stays densely packed even when meshlets have different triangle counts.
+- `scripts/benchmark.ts` runs a synthetic 100k-triangle grid through `MeshPartitioner` and `CpuCullingPipeline` (requires `tsx`).
 
----
+## License
 
-*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by n1khy.*
+Apache License 2.0 © [n1khy](https://github.com/n1khy) — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

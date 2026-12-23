@@ -33,6 +33,7 @@ struct DrawIndirectArgs {
   first_index: u32,
   base_vertex: u32,
   first_instance: u32,
+  visible_count: atomic<u32>,
 };
 
 @group(0) @binding(0) var<uniform> camera: CameraUniforms;
@@ -74,8 +75,8 @@ fn main(@builtin(global_invocation_id) global_id: vec3<u32>) {
   }
 
   // 3. Passed all tests: Append to visible list and atomically increment index count
-  let slot = atomicAdd(&draw_args.index_count, m.triangle_count * 3u);
-  let visible_idx = slot / (m.triangle_count * 3u);
+  atomicAdd(&draw_args.index_count, m.triangle_count * 3u);
+  let visible_idx = atomicAdd(&draw_args.visible_count, 1u);
   visible_meshlet_indices[visible_idx] = meshlet_idx;
 }
 `;
