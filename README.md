@@ -60,3 +60,12 @@ console.log(results.visibleMeshletIds.length, results.totalVisibleTriangles, res
 ## License
 
 Apache License 2.0 © [n1khy](https://github.com/n1khy) — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+---
+
+### Live Paper & Demo
+
+Read the full technical write-up on [Lunar Paradox Labs — Hardware Meshlet Cluster Culling & Indirect Multi-Draw](https://labs.lunarparadox.com/meshlet-cluster-culling).
+
+- Studio: [lunarparadox.com](https://lunarparadox.com/)
+- Free browser tools: [products.lunarparadox.com](https://products.lunarparadox.com/)
