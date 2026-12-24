@@ -63,9 +63,9 @@ Apache License 2.0 © [n1khy](https://github.com/n1khy) — see [LICENSE](LICENS
 
 ---
 
-### Live Paper & Demo
+### Why this exists (Research Notes)
 
-Read the full technical write-up on [Lunar Paradox Labs — Hardware Meshlet Cluster Culling & Indirect Multi-Draw](https://labs.lunarparadox.com/meshlet-cluster-culling).
+Sending every triangle of a massive 3D scene straight to the rasterizer is like mailing every book in a library to someone who only wanted page 42. By chopping geometry into tiny clusters (meshlets) and checking whether each cluster even faces the camera on the GPU, you drop dead work before it ever costs you frame time. These notes walk through the normal-cone math and indirect multi-draw packing.
 
-- Studio: [lunarparadox.com](https://lunarparadox.com/)
-- Free browser tools: [products.lunarparadox.com](https://products.lunarparadox.com/)
+→ [Read the Meshlet Culling write-up on Lunar Paradox Labs](https://labs.lunarparadox.com/meshlet-cluster-culling)  
+More write-ups: [labs.lunarparadox.com](https://labs.lunarparadox.com/) · Free browser tools: [products.lunarparadox.com](https://products.lunarparadox.com/)
